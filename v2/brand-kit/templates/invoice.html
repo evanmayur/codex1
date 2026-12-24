@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice | Fifthavenue Media</title>
+  <link rel="stylesheet" href="../brand.css">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --ink: #101723; --line: #aebbc9; --paper: #f3f1e7;
+      --midnight: #0b111d; --navy: #0c1835; --royal: #0f2665;
+      --cobalt: #1a40a4; --blue: #3c71ce; --ice: #9dc2eb;
+    }
+    body { margin: 0; background: #141517; color: var(--ink); font: 400 9pt/1.2 var(--font); }
+    h1, h2, p { margin: 0; }
+    button, input, textarea { font: inherit; color: inherit; }
+    .controls { width: min(210mm, 100%); margin: auto; padding: 14px 0; display: flex; gap: 8px; justify-content: end; }
+    button { border: 1px solid #788594; color: white; background: transparent; border-radius: 5px; padding: 8px 14px; cursor: pointer; }
+    button:last-child { background: var(--paper); color: var(--ink); }
+    .page { position: relative; width: 210mm; height: 297mm; margin: 0 auto 7mm; display: flex; flex-direction: column; }
+    .front { background: var(--midnight); }
+    .hero, .cover { isolation: isolate; }
+    .hero {
+      position: relative; padding: 9mm 13mm 9mm; color: white;
+      background:
+        radial-gradient(ellipse at 107% -30%, var(--ice) 0, var(--blue) 22%, transparent 60%),
+        radial-gradient(ellipse at -5% -28%, var(--blue) 2%, var(--cobalt) 24%, transparent 57%),
+        radial-gradient(ellipse at 105% 110%, var(--royal), transparent 47%), var(--midnight);
+    }
+    .hero::before, .cover::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+      background-image: var(--grain); background-size: 38mm 38mm; opacity: .23;
+    }
+    .lock { display: flex; align-items: center; gap: 1.8mm; }
+    .mark { width: 6.3mm; }
+    .wordmark { width: 37mm; }
+    h1 { margin: 6mm 0 3mm; font-size: 80pt; line-height: .91; letter-spacing: -.055em; font-weight: 600; }
+    .meta, .parties, .details, .notes-grid { display: grid; gap: 7mm; }
+    .meta { grid-template-columns: 1fr 1fr 1fr 1.15fr; padding-bottom: 2.8mm; border-bottom: .2mm solid #ffffff70; }
+    .parties, .notes-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .parties { margin-top: 3mm; }
+    .party + .party { border-left: .2mm solid #ffffff70; padding-left: 6mm; }
+    .party strong, .client { display: block; font-weight: 500; font-size: 12pt; }
+    .party strong { padding: .45mm 0; }
+    .label { display: block; font-weight: 500; font-size: 7.6pt; margin-bottom: .5mm; }
+    input, textarea { border: 0; border-radius: 0; background: transparent; padding: .5mm 0; width: 100%; min-width: 0; line-height: 1.14; }
+    textarea { resize: none; display: block; }
+    input:focus, textarea:focus { outline: 1px solid currentColor; outline-offset: 1px; }
+    input::placeholder, textarea::placeholder { color: #56677b; opacity: 1; }
+    .hero ::placeholder { color: #d5e2ec; }
+    .meta input { border-bottom: .18mm solid #ffffff65; }
+    .party textarea { height: 8.7mm; }
+    .paper {
+      position: relative; flex: 1; display: flex; flex-direction: column; margin-top: -3.5mm;
+      border-radius: 4mm 4mm 0 0; background: var(--paper); padding: 6mm 13mm 7.5mm;
+    }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th { font-size: 8.4pt; padding: 1.5mm 0 2mm; text-align: left; border-bottom: .3mm solid var(--ink); }
+    td { height: 10.7mm; padding: 0 1mm 0 0; border-bottom: .2mm solid var(--line); }
+    td textarea { height: 9.5mm; }
+    .num, .num input { text-align: right; font-variant-numeric: tabular-nums; }
+    input[type=number] { appearance: textfield; -moz-appearance: textfield; }
+    input::-webkit-inner-spin-button { appearance: none; }
+    .details { grid-template-columns: 1.15fr 1fr; margin-top: 6mm; align-items: start; }
+    h2 { font-weight: 600; font-size: 10pt; letter-spacing: -.015em; }
+    .bank { display: grid; gap: .8mm; margin-top: 2mm; }
+    .bank label { display: grid; grid-template-columns: 34mm minmax(0,1fr); align-items: baseline; gap: 1mm; }
+    .bank input, .currency, .tax-rate { border-bottom: .18mm solid var(--line); }
+    .summary > div { display: flex; justify-content: space-between; gap: 2mm; align-items: baseline; min-height: 6.4mm; }
+    .currency { width: 11mm; text-transform: uppercase; }
+    .tax-rate { width: 12mm; padding: 0; text-align: center; }
+    .summary .total {
+      margin-top: 1.5mm; padding: 2.7mm; border: .35mm solid transparent; border-radius: 2mm;
+      background: linear-gradient(var(--paper),var(--paper)) padding-box, linear-gradient(105deg,var(--blue),var(--cobalt)) border-box;
+      font-weight: 600; font-size: 12pt;
+    }
+    .notes-grid { margin-top: 5mm; }
+    .notes { height: 22mm; line-height: 5mm; background: repeating-linear-gradient(transparent 0 4.8mm,#cbd2d8 4.8mm 5mm); }
+    .foot, .cover-top { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+    .foot { border-top: .25mm solid var(--ink); margin-top: auto; padding-top: 2mm; font-size: 8pt; }
+    .cover {
+      justify-content: space-between; overflow: hidden; padding: 9mm 9mm 0; color: white;
+      background: linear-gradient(177deg,var(--midnight) 1%,var(--navy) 24%,var(--royal) 42%,var(--cobalt) 58%,var(--blue) 69%,var(--ice) 80%,var(--paper) 97%);
+    }
+    .cover-top { align-items: center; }
+    .cover-top .mark { width: 5.5mm; }
+    .cover-top .wordmark { width: 29mm; }
+    .reference { display: flex; align-items: baseline; gap: 2mm; font-size: 8pt; }
+    .reference output { min-width: 15mm; border-bottom: .18mm solid #d5e2ec88; }
+    .cover-title {
+      margin: 0 -7mm -2.6mm; font: 400 78mm/.95 "Times New Roman",Times,serif;
+      letter-spacing: -.061em; text-align: center; color: var(--ink);
+    }
+    @page { size: A4 portrait; margin: 0; }
+    @media screen and (max-width: 795px) {
+      .controls { padding: 10px; }
+      .page { width: 100%; height: auto; }
+      .hero { padding: 5vw 5vw 7vw; }
+      h1 { font-size: clamp(46pt,14vw,80pt); }
+      .paper { padding: 4vw 5vw; }
+      .cover { aspect-ratio: 210/297; padding: 5vw 4vw 0; }
+      .cover-title { font-size: 37vw; margin: 0 -3vw -1vw; }
+      .foot { margin-top: 5mm; }
+    }
+    @media screen and (max-width: 540px) {
+      .meta { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2mm 5mm; }
+      .parties, .notes-grid { gap: 3mm; }
+      .party + .party { padding-left: 3mm; }
+      .details { grid-template-columns: 1fr; gap: 4mm; }
+      .reference { font-size: 7pt; }
+      .foot { flex-wrap: wrap; }
+    }
+    @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .controls { display: none; }
+      .page { margin: 0; break-inside: avoid; }
+      .page + .page { break-before: page; }
+      input:focus, textarea:focus { outline: none; }
+      input::placeholder, textarea::placeholder, .hero ::placeholder { color: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="controls" aria-label="Invoice actions"><button id="save">Save editable copy</button><button id="print">Print / Save PDF</button></nav>
+  <main>
+    <section class="page front" aria-label="Billing details">
+      <header class="hero">
+        <div class="lock"><img class="mark" src="../logos/logo-mark.png" alt=""><img class="wordmark" src="../logos/wordmark.png" alt="Fifthavenue Media"></div>
+        <h1>Invoice</h1>
+        <div class="meta">
+          <label><span class="label">Invoice number</span><input id="invoice-no" maxlength="27" placeholder="Invoice reference"></label>
+          <label><span class="label">Issue date</span><input maxlength="22" placeholder="DD MMM YYYY"></label>
+          <label><span class="label">Due date</span><input maxlength="22" placeholder="DD MMM YYYY"></label>
+          <label><span class="label">Project / PO reference</span><input placeholder="Project or PO number"></label>
+        </div>
+        <div class="parties">
+          <div class="party"><span class="label">From</span><strong>Fifthavenue Media</strong>
+            <textarea aria-label="Studio billing address" placeholder="Studio billing address" rows="2"></textarea>
+            <input aria-label="Studio tax registration" placeholder="Tax ID, if applicable">
+          </div>
+          <div class="party"><span class="label">Bill to</span><input class="client" aria-label="Client name" placeholder="Client or company">
+            <textarea aria-label="Client billing address" placeholder="Client billing address" rows="2"></textarea>
+            <input aria-label="Client tax registration" placeholder="Tax ID, if applicable">
+          </div>
+        </div>
+      </header>
+      <div class="paper">
+        <table aria-label="Invoice line items">
+          <colgroup><col style="width:47%"><col style="width:11%"><col style="width:20%"><col style="width:22%"></colgroup>
+          <thead><tr><th>Item description</th><th class="num">Qty</th><th class="num">Unit rate</th><th class="num">Amount</th></tr></thead>
+          <tbody id="items"></tbody>
+        </table>
+        <div class="details">
+          <section><h2>Payment information</h2>
+            <div class="bank">
+              <label><span class="label">Account holder</span><input placeholder="Registered name"></label>
+              <label><span class="label">Bank</span><input placeholder="Bank name"></label>
+              <label><span class="label">Account no. / IBAN</span><input placeholder="Account number"></label>
+              <label><span class="label">Routing code / IFSC</span><input placeholder="Routing identifier"></label>
+              <label><span class="label">SWIFT / BIC</span><input placeholder="If applicable"></label>
+              <label><span class="label">Payment reference</span><input placeholder="Transfer reference"></label>
+            </div>
+          </section>
+          <div class="summary">
+            <div><label for="currency">Currency</label><input id="currency" class="currency" maxlength="3" value="INR" aria-label="Currency code"></div>
+            <div><span>Subtotal</span><output id="subtotal"></output></div>
+            <div><label>Tax (<input id="tax" class="tax-rate" type="number" min="0" max="100" step=".01" aria-label="Tax percentage">%)</label><output id="tax-value"></output></div>
+            <div class="total"><span>Amount due</span><output id="total"></output></div>
+          </div>
+        </div>
+        <div class="notes-grid">
+          <label><span class="label">Payment terms</span><textarea class="notes" aria-label="Agreed payment terms" placeholder="Agreed terms"></textarea></label>
+          <label><span class="label">Project notes</span><textarea class="notes" aria-label="Project notes" placeholder="Delivery or milestone details"></textarea></label>
+        </div>
+        <footer class="foot"><span>hello@fifthavenuemedia.in</span><span>+91 9016943437</span><span>www.fifthavenuemedia.in</span></footer>
+      </div>
+    </section>
+    <section class="page cover" aria-label="Invoice back cover">
+      <header class="cover-top">
+        <div class="lock"><img class="mark" src="../logos/logo-mark.png" alt=""><img class="wordmark" src="../logos/wordmark.png" alt="Fifthavenue Media"></div>
+        <div class="reference"><span>Invoice no.</span><output id="reference"></output></div>
+      </header>
+      <p class="cover-title">Invoice</p>
+    </section>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const items = byId('items');
+    if (!items.rows.length) {
+      for (let row = 1; row <= 7; row++) {
+        items.insertRow().innerHTML = `
+          <td><textarea rows="2" aria-label="Description ${row}"></textarea></td>
+          <td class="num"><input aria-label="Quantity ${row}" type="number" min="0" max="9999" step=".01"></td>
+          <td class="num"><input aria-label="Unit rate ${row}" type="number" min="0" max="9999999" step=".01"></td>
+          <td class="num"><output aria-label="Amount ${row}"></output></td>`;
+      }
+    }
+    const money = new Intl.NumberFormat('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    const format = cents => money.format(cents / 100);
+    function update() {
+      let subtotal = 0;
+      let hasAmounts = false;
+      for (const row of items.rows) {
+        const [qty, rate] = row.querySelectorAll('input[type=number]');
+        const ready = qty.value !== '' && rate.value !== '' && qty.validity.valid && rate.validity.valid;
+        const cents = ready ? Math.round(Math.round(qty.valueAsNumber * 100) * Math.round(rate.valueAsNumber * 100) / 100) : 0;
+        row.querySelector('output').value = ready ? format(cents) : '';
+        subtotal += cents;
+        hasAmounts ||= ready;
+      }
+      const tax = byId('tax');
+      const taxCents = Math.round(subtotal * Math.round((tax.valueAsNumber || 0) * 100) / 10000);
+      byId('reference').value = byId('invoice-no').value;
+      byId('subtotal').value = hasAmounts ? format(subtotal) : '';
+      byId('tax-value').value = hasAmounts && tax.validity.valid ? format(taxCents) : '';
+      byId('total').value = hasAmounts && tax.validity.valid ? format(subtotal + taxCents) : '';
+    }
+    document.addEventListener('input', update);
+    byId('print').addEventListener('click', () => {
+      for (const row of items.rows) {
+        const [qty, rate] = row.querySelectorAll('input[type=number]');
+        const started = [...row.querySelectorAll('input,textarea')].some(input => input.value !== '');
+        qty.required = rate.required = started;
+      }
+      for (const field of document.querySelectorAll('input,textarea')) {
+        const clipped = field.scrollHeight > field.clientHeight + 1 || field.scrollWidth > field.clientWidth + 1;
+        field.setCustomValidity(clipped ? 'Please shorten this entry to fit the printed field.' : '');
+        if (!field.reportValidity()) {
+          field.setCustomValidity('');
+          return;
+        }
+      }
+      window.print();
+    });
+    byId('save').addEventListener('click', () => {
+      const copy = document.documentElement.cloneNode(true);
+      const fields = [...document.querySelectorAll('input,textarea')];
+      copy.querySelectorAll('input,textarea').forEach((field, index) => {
+        if (field.tagName === 'TEXTAREA') field.textContent = fields[index].value;
+        else field.setAttribute('value', fields[index].value);
+      });
+      if (copy.querySelector('link[rel=stylesheet]')) {
+        const base = document.createElement('base');
+        base.href = document.baseURI;
+        copy.querySelector('head').prepend(base);
+      }
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(new Blob(['<!doctype html>\n', copy.outerHTML], {type:'text/html'}));
+      link.href = url;
+      link.download = 'Fifthavenue-Invoice-' + (byId('invoice-no').value.trim() || 'draft') + '.html';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    update();
+  </script>
+</body>
+</html>

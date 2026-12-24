@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fifthavenue Media — Evan Habibani</title>
+  <link rel="stylesheet" href="../../brand.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #101723;
+      background: #141517;
+      font-family: var(--font);
+      font-weight: 500;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    main {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 39rem));
+      align-content: center;
+      justify-content: center;
+      gap: clamp(1rem, 3vw, 3rem);
+      padding: clamp(1rem, 4vw, 5rem);
+    }
+    .sheet {
+      position: relative;
+      aspect-ratio: 90 / 55;
+      box-shadow: 0 1rem 3rem #0005;
+    }
+    .trim {
+      position: absolute;
+      inset: 0;
+      container-type: inline-size;
+      background-position: center;
+      /* The image includes a 3 mm margin around the 90 x 55 mm face. */
+      background-size: 106.66667% 110.90909%;
+    }
+    .brand .trim { background-image: url(front.jpg); }
+    .contact .trim { background-image: url(back.jpg); }
+    img { display: block; }
+    .symbol {
+      position: absolute;
+      width: 18cqw;
+      top: 37%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    footer {
+      position: absolute;
+      inset: auto 4.6cqw 4.4cqw;
+      min-height: 8cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqw;
+      padding: 1.4cqw 0;
+      border-block: 0.15cqw solid currentColor;
+      font-size: 2.65cqw;
+      line-height: 1.04;
+      letter-spacing: -.025em;
+    }
+    .wordmark { width: 45cqw; filter: brightness(0); }
+    .descriptor, .online { text-align: right; }
+    .signature { position: absolute; width: 6.8cqw; top: 5cqw; left: 4.6cqw; }
+    .person { position: absolute; right: 4.6cqw; top: 4.5cqw; text-align: right; }
+    h1 { margin: 0; font-size: 9.6cqw; font-weight: 500; line-height: .87; letter-spacing: -.055em; }
+    .role { margin: 2.5cqw 0 0; font-size: 3.2cqw; line-height: 1; letter-spacing: -.025em; }
+    a { color: inherit; text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    .online { display: grid; gap: .45cqw; }
+    @media (max-width: 48rem) {
+      main { grid-template-columns: minmax(0, 35rem); }
+    }
+    @page { size: 96mm 61mm; margin: 0; }
+    @media print {
+      body { background: white; }
+      main { display: block; min-height: 0; padding: 0; }
+      .sheet {
+        width: 96mm;
+        height: 61mm;
+        box-shadow: none;
+        break-inside: avoid;
+        background-size: 100% 100%;
+      }
+      .sheet + .sheet { break-before: page; }
+      .brand { background-image: url(front.jpg); }
+      .contact { background-image: url(back.jpg); }
+      .sheet .trim { inset: 3mm; background: none; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Fifthavenue Media business card">
+    <section class="sheet brand" aria-label="Front">
+      <div class="trim">
+        <img class="symbol" src="../../logos/logo-mark.png" alt="">
+        <footer>
+          <img class="wordmark" src="../../logos/wordmark.png" alt="Fifthavenue Media">
+          <span class="descriptor">Digital creative<br>agency</span>
+        </footer>
+      </div>
+    </section>
+    <section class="sheet contact" aria-label="Back">
+      <div class="trim">
+        <img class="signature" src="../../logos/logo-mark.png" alt="">
+        <div class="person">
+          <h1>Evan<br>Habibani</h1>
+          <p class="role">Founder &amp; CEO</p>
+        </div>
+        <footer>
+          <a href="tel:+919016943437">+91 9016943437</a>
+          <div class="online">
+            <a href="mailto:hello@fifthavenuemedia.in">hello@fifthavenuemedia.in</a>
+            <a href="https://www.fifthavenuemedia.in">www.fifthavenuemedia.in</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

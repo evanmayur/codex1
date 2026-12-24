@@ -1,0 +1,85 @@
+/* Fifthavenue Media | Webfonts and design tokens from the v2 site. */
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("fonts/OverusedGrotesk-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("fonts/OverusedGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("fonts/OverusedGrotesk-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Tokens ─────────────────────────────────────────────────────── */
+:root {
+  --font: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --brand-ink: #111111;
+  --brand-ink-soft: #686868;
+  --brand-paper: #f5f5f5;
+  --brand-white: #ffffff;
+  --brand-void: #141414;
+  --brand-graphite: #6a6a6a;
+  --brand-graphite-panel: #3f3f3f;
+  --brand-accent: #0022ff;
+  --brand-accent-deep: #0019c2;
+  --brand-accent-soft: #5a6eff;
+  --brand-live: #4ade80;
+  --brand-error: #e91923;
+  --brand-error-soft: #fedfe0;
+
+  /* read by hero-particles.js for any canvas without its own --dot-color */
+  --color-accent: var(--brand-accent);
+
+  --gutter: clamp(1.5rem, 1.0628rem + 1.7937vw, 3rem);
+  --space-3xs: calc(var(--gutter) / 6);
+  --space-2xs: calc(var(--gutter) / 4);
+  --space-xs: calc(var(--gutter) / 3);
+  --space-sm: calc(var(--gutter) / 2);
+  --space-md: var(--gutter);
+  --space-lg: clamp(2.25rem, 1.7399rem + 2.0927vw, 4rem);
+  --space-xl: clamp(3rem, 2.417rem + 2.3916vw, 5rem);
+  --space-2xl: clamp(4rem, 3.1256rem + 3.5874vw, 7rem);
+  --space-3xl: clamp(5rem, 3.8341rem + 4.7833vw, 9rem);
+
+  --tracking-copy: -0.02em;
+  --tracking-heading: -0.05em;
+  --text-mega: clamp(3.5rem, 1.6rem + 5.8vw, 7.5rem);
+  --text-display: clamp(3rem, 1.5rem + 3.3vw, 5.0625rem);
+  --text-narrative: clamp(1.75rem, 1.4rem + 1.1vw, 2.5rem);
+  --text-title: clamp(1.5rem, 1.35rem + 0.55vw, 1.875rem);
+  --text-heading: 1.25rem;
+  --text-body: 1rem;
+  --text-button: 1.0625rem;
+  --text-caption: 0.75rem;
+
+  --radius-card: var(--gutter);
+  --radius-well: calc(var(--radius-card) - var(--space-xs));
+  --radius-media: 0.75rem;
+  --radius-pill: 9999px;
+
+  --container: 1720px;
+  --header-control: 3rem;
+  --header-h: calc(var(--gutter) * 2 + var(--header-control));
+
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-swift: cubic-bezier(.32, .72, 0, 1);
+  --ease-button: cubic-bezier(.2, 1, .25, 1);
+  --dur-fast: .14s;
+  --dur-base: .24s;
+  --dur-reveal: .9s;
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+

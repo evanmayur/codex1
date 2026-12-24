@@ -1,0 +1,422 @@
+/* ==========================================================================
+   Almost Gods — Runtime Choreography & Interactive Bag / Modal Layer
+   Preserves styles.css 1:1 while driving the story stage and storefront UI.
+   ========================================================================== */
+
+/* Brand wordmark sizing override so "ALMOST GODS" reads crisply in .app-nav__bar */
+.app-nav__lockup .logo-wordmark[data-v-f9a31650] {
+  width: 7.75rem;
+  height: 1.05rem;
+}
+
+/* Ensure story stage sections transition smoothly based on .is-on */
+.story__stage[data-v-444af203] > section {
+  visibility: hidden !important;
+  opacity: 0;
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story__stage[data-v-444af203] > section.is-on {
+  visibility: visible !important;
+  opacity: 1;
+}
+
+/* Make revealed headings/text inside active stage sections visible immediately */
+.story__stage[data-v-444af203] > section.is-on [data-reveal],
+.story__stage[data-v-444af203] > section.is-on .library__wall,
+.story__stage[data-v-444af203] > section.is-on .categories__still,
+.story__stage[data-v-444af203] > section.is-on .categories__list,
+.story__stage[data-v-444af203] > section.is-on .customization__steps,
+.story__stage[data-v-444af203] > section.is-on .customization__panel,
+.story__stage[data-v-444af203] > section.is-on .customization__more,
+.story__stage[data-v-444af203] > section.is-on .distortion__words,
+.story__stage[data-v-444af203] > section.is-on .distortion__controls,
+.story__stage[data-v-444af203] > section.is-on .distortion__scrim,
+.story__stage[data-v-444af203] > section.is-on .agents__words,
+.story__stage[data-v-444af203] > section.is-on .agents__caption,
+.story__stage[data-v-444af203] > section.is-on .agents__chat,
+.story__stage[data-v-444af203] > section.is-on .agents__hand,
+.story__stage[data-v-444af203] > section.is-on .devices__words,
+.story__stage[data-v-444af203] > section.is-on .devices__phone,
+.story__stage[data-v-444af203] > section.is-on .export__words,
+.story__stage[data-v-444af203] > section.is-on .export__shapes,
+.story__stage[data-v-444af203] > section.is-on .export__row {
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none;
+}
+
+/* Preserve smooth swatch / step transitions in Atelier (.customization) */
+.customization__picture[data-v-b1e0881b] {
+  object-fit: cover;
+  object-position: 34% 18%;
+  box-shadow: var(--shadow-caption);
+  transition: filter 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease;
+}
+
+.customization__ring[data-v-b1e0881b] {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+/* Category cards interactive highlight */
+.categories__card[data-v-dbfd8d2e] {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+.categories__card.is-dimmed {
+  opacity: 0.32;
+}
+
+.categories__card.is-highlighted {
+  transform: scale(1.04);
+}
+
+.categories__arrow[data-v-dbfd8d2e] {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Distortion full-bleed textile backdrop */
+.distortion__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 34% 20%;
+  transition: filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story__stage[data-v-444af203] > section.is-on .distortion__scrim[data-v-878b77d4] {
+  opacity: 0.52 !important;
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.distortion__fill[data-v-878b77d4] {
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Agents (Bespoke Atelier) live conversation positioning */
+.agents__chat[data-v-de13d765] {
+  --come: 1 !important;
+  --open: 1;
+  --late: 1;
+  opacity: 1 !important;
+  transform: none !important;
+  height: 30rem !important;
+  top: 7.5rem !important;
+}
+
+.agents__body[data-v-de13d765] {
+  top: 3.6875rem !important;
+  bottom: 4.5rem !important;
+}
+
+.agents__turn[data-v-de13d765] {
+  --said: 1;
+  --reply: 1;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  height: auto !important;
+  padding: 0.75rem 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.agents__message[data-v-de13d765],
+.agents__tool[data-v-de13d765],
+.agents__answer[data-v-de13d765] {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+.agents__message[data-v-de13d765] {
+  align-self: flex-end;
+}
+
+.agents__tool[data-v-de13d765] {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: auto !important;
+}
+
+.agents__thumb[data-v-de13d765] {
+  position: relative !important;
+  flex-shrink: 0;
+}
+
+.agents__call[data-v-de13d765],
+.agents__detail[data-v-de13d765] {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+}
+
+.agents__caption--0 { left: 48% !important; top: 32% !important; opacity: 1 !important; }
+.agents__caption--1 { left: 68% !important; top: 44% !important; opacity: 1 !important; }
+.agents__caption--2 { left: 56% !important; top: 58% !important; opacity: 1 !important; }
+
+/* Story chapter pill indicator (bottom-right subtle stage pager) */
+.story-pager {
+  position: absolute;
+  right: var(--layout-margin);
+  bottom: var(--space-20);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+  background: var(--glass);
+  border: var(--border-hairline) solid var(--hairline);
+  backdrop-filter: blur(calc(var(--blur-glass) / 2));
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-label);
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.story-pager__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.story-pager__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--hairline);
+  transition: width 0.25s ease, background-color 0.25s ease;
+  padding: 0;
+}
+
+.story-pager__dot.is-active {
+  width: 1.5rem;
+  background: var(--fg);
+}
+
+/* App-switch button reset & interactive cursor */
+.app-switch__option {
+  cursor: pointer !important;
+}
+
+.app-switch__pill,
+.app-switch__light {
+  transition: left 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              width 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              clip-path 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Price roll smooth digits */
+.price-roll__strip {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* App button hover skin darkening */
+.app-button:hover .app-button__skin::after {
+  opacity: 1;
+}
+
+/* Mobile glassmorphic navigation drawer */
+.mobile-drawer {
+  position: fixed;
+  top: 5.25rem;
+  left: var(--layout-margin);
+  right: var(--layout-margin);
+  z-index: 99;
+  background: rgba(255, 255, 255, 0.92);
+  border: var(--border-hairline) solid var(--hairline);
+  backdrop-filter: blur(var(--blur-glass));
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-caption);
+  padding: var(--space-16);
+  display: none;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.mobile-drawer.is-open {
+  display: flex;
+}
+
+.mobile-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-l);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.mobile-drawer__link:hover {
+  background: var(--field);
+}
+
+/* Slide-over Shopping Bag Drawer & Quick-View Modal */
+.ag-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.ag-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ag-bag-drawer {
+  position: fixed;
+  top: var(--space-16);
+  right: var(--space-16);
+  bottom: var(--space-16);
+  z-index: 200;
+  width: min(27rem, calc(100vw - 2rem));
+  background: var(--on-fg);
+  color: var(--fg);
+  border: var(--border-hairline) solid var(--hairline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-caption);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(calc(100% + 2rem));
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ag-bag-drawer.is-open {
+  transform: translateX(0);
+}
+
+.ag-bag-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-20) var(--space-22);
+  border-bottom: var(--border-hairline) solid var(--hairline);
+}
+
+.ag-bag-drawer__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--space-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.ag-bag-item {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  background: var(--bg);
+  border: var(--border-hairline) solid var(--hairline);
+  border-radius: var(--radius-l);
+}
+
+.ag-bag-item img {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  object-position: 34% 18%;
+  border-radius: var(--radius-card);
+}
+
+.ag-bag-drawer__foot {
+  padding: var(--space-20) var(--space-22);
+  border-top: var(--border-hairline) solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.ag-close-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--field);
+  color: var(--fg);
+  border: var(--border-hairline) solid var(--hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ag-size-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.ag-size-pill {
+  height: 2rem;
+  min-width: 2.25rem;
+  padding: 0 0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--field);
+  color: var(--fg);
+  border: var(--border-hairline) solid var(--hairline);
+  font-size: var(--font-size-label);
+  font-weight: 500;
+}
+
+.ag-size-pill.is-selected {
+  background: var(--fg);
+  color: var(--on-fg);
+  border-color: var(--fg);
+}
+
+.ag-toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-28);
+  z-index: 250;
+  transform: translate(-50%, 1rem);
+  opacity: 0;
+  pointer-events: none;
+  padding: var(--space-10) var(--space-20);
+  border-radius: var(--radius-pill);
+  background: var(--fg);
+  color: var(--on-fg);
+  box-shadow: var(--shadow-caption);
+  font-size: var(--font-size-label);
+  font-weight: 500;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ag-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Ensure the pricing plans thumbnail preview fits cleanly inside card */
+.pricing__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--bg);
+  border: var(--border-hairline) solid var(--hairline);
+}
+
+.pricing__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 34% 18%;
+}

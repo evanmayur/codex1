@@ -1,0 +1,59 @@
+/* Brand asset only. Original layout, typography, scenes and motion are preserved. */
+.agency-logo {
+  display: inline-block;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  background: url('/media/fifthavenue-logo.png') center 47% / 112px 64px no-repeat;
+}
+
+.instagram-reel-stage {
+  aspect-ratio: 1016 / 529;
+  display: grid;
+  place-items: center;
+}
+.instagram-reel-float {
+  height: 92%;
+  aspect-ratio: 1672 / 941;
+  max-width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .instagram-reel-float { height: 88%; }
+}
+.instagram-reel-float img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(6px, 1vw, 16px);
+  box-shadow: 0 10px 24px rgb(42 30 39 / 12%);
+}
+
+.linkedin-story {
+  width: 100%;
+  aspect-ratio: 752 / 740;
+  overflow: hidden;
+}
+.linkedin-story-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.linkedin-story-track img {
+  flex: 0 0 50%;
+  width: 50%;
+  height: 100%;
+  min-width: 0;
+  padding: 1.5%;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .linkedin-story { display: grid; align-items: center; }
+  .linkedin-story-track { position: relative; height: 84%; }
+  .linkedin-story-track img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+  .linkedin-story-track img + img { opacity: 0; }
+}
+

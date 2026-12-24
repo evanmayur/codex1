@@ -1,0 +1,26 @@
+node_modules/
+.cache/
+output/
+# Publish final stationery exports from the root output folder.
+!/output/
+/output/**
+!/output/Evan-Habibani/
+!/output/Evan-Habibani/Fifthavenue-Media-Business-Card-v*.pdf
+!/output/Evan-Habibani/Fifthavenue-Media-Business-Card-v*-preview.png
+!/output/Fifthavenue-Envelopes/
+!/output/Fifthavenue-Envelopes/* - folded preview.png
+!/output/Fifthavenue-Envelopes/Print artwork/
+!/output/Fifthavenue-Envelopes/Print artwork/* - DL exterior.pdf
+!/output/Fifthavenue-Carry-Bag/
+!/output/Fifthavenue-Carry-Bag/Carry-bag-*.pdf
+!/output/Fifthavenue-Carry-Bag/Carry-bag-*.png
+!/output/Fifthavenue-Invoice/
+!/output/Fifthavenue-Invoice/Fifthavenue-Invoice*.html
+!/output/Fifthavenue-Invoice/Fifthavenue-Invoice*.pdf
+!/output/Fifthavenue-Invoice/Two-sided-invoice-preview*.png
+!/output/Fifthavenue-Letterhead/
+!/output/Fifthavenue-Letterhead/Fifthavenue-Media-Letterhead-v*.docx
+!/output/Fifthavenue-Letterhead/Fifthavenue-Media-Letterhead-v*.pdf
+dist/
+backup/
+*.log

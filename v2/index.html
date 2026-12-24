@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>@view-transition { navigation: auto; }</style>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="#ffffff" name="theme-color"/>
+<script>
+      document.documentElement.classList.add('js');
+      /* The intro (glass loader, then the shutters) plays once per visit.
+         Decided before first paint, otherwise the hero would flash first.
+         "loading" holds every hero animation on its first frame until
+         site.js says "go"; if that never happens, let go after 12s. */
+      (function(){try{if(!sessionStorage.getItem('fifthavenue-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.setAttribute('data-intro','loading');setTimeout(function(){if(h.getAttribute('data-intro')==='loading'){h.setAttribute('data-intro','go');var l=document.getElementById('loader');if(l)l.remove();}},12000);}}catch(e){}})();
+    </script>
+<link as="font" crossorigin="" href="assets/fonts/OverusedGrotesk-Medium.woff2" rel="preload" type="font/woff2"/>
+<link href="assets/img/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/img/brand/favicon.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="assets/img/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="assets/css/site.css" rel="stylesheet"/>
+
+<title>Fifthavenue Media — Digital Creative Agency</title>
+<meta content="Design, development, social media, performance marketing and analytics from Fifthavenue Media." name="description"/>
+
+
+<meta content="website" property="og:type"/>
+
+<meta content="Fifthavenue Media" property="og:site_name"/>
+<meta content="Fifthavenue Media — Digital Creative Agency" property="og:title"/>
+<meta content="Design, development, social media, performance marketing and analytics from Fifthavenue Media." property="og:description"/>
+<meta content="assets/img/studies/identity.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div aria-label="Fifthavenue Media" class="loader" id="loader" role="img">
+<div class="loader__stage">
+<img alt="" class="loader__fallback" fetchpriority="high" hidden="" src="assets/img/brand/logo-640.webp"/>
+<div aria-hidden="true" class="loader__lockup">
+<div class="loader__words"><span>FIFTHAVENUE</span><span>MEDIA</span></div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="intro">
+<span class="intro__shutter" data-s="top"></span><span class="intro__shutter" data-s="bottom"></span><span class="intro__shutter" data-s="left"></span><span class="intro__shutter" data-s="right"></span>
+</div>
+
+<header class="site-header">
+<a aria-label="Fifthavenue Media home" class="brand" href="#top">
+<img alt="" height="38" src="assets/img/brand/logo-192.webp" width="38"/>
+<span class="brand__word">FIFTHAVENUE MEDIA</span>
+</a>
+<nav aria-label="Quick links" class="header-actions">
+<a aria-label="Contact" class="header-control header-control--cta" href="#contact">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><rect height="11" rx="2" width="15" x="2.5" y="4.5"></rect><path d="M3 5.5l7 5 7-5"></path></svg>
+<span class="header-control__label--desktop">Contact</span>
+</a>
+<a class="header-control header-control--hide-sm" href="about.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 20 20"><circle cx="10" cy="7" r="3"></circle><path d="M4 17c.7-3 3-4.7 6-4.7s5.3 1.7 6 4.7"></path></svg>
+<span class="header-control__label--desktop">About</span>
+</a>
+<button aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog" class="header-control" data-menu-open="" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewbox="0 0 20 20"><path d="M3.5 7.5h13M3.5 12.5h13"></path></svg>
+<span>Menu</span>
+</button>
+</nav>
+</header>
+<dialog aria-label="Main navigation" class="menu" data-menu="" id="site-menu">
+<div class="menu__panel">
+<div class="menu__top">
+<span class="menu__title">Menu</span>
+<button aria-label="Close navigation" class="menu__close" data-menu-close="" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg>
+</button>
+</div>
+<nav aria-label="Main navigation" class="menu__links">
+<a href="#top" style="--i:0"><span class="menu__index">01</span><span>Studio</span></a>
+<a href="#process" style="--i:1"><span class="menu__index">02</span><span>How it works</span></a>
+<a href="#work" style="--i:2"><span class="menu__index">03</span><span>Work</span></a>
+<a href="#pricing" style="--i:3"><span class="menu__index">04</span><span>Pricing</span></a>
+<a href="#faq" style="--i:4"><span class="menu__index">05</span><span>FAQ</span></a>
+
+<a href="about.html" style="--i:5"><span class="menu__index">06</span><span>About</span></a>
+</nav>
+<div class="menu__foot">
+<span class="status">Available for new projects</span>
+<span class="menu__social"><a href="mailto:hello@fifthavenuemedia.in">Email the studio</a></span>
+</div>
+</div>
+</dialog>
+<main id="main" tabindex="-1">
+
+<section class="hero" data-surface="light" id="top">
+
+<canvas aria-hidden="true" class="hero__particles" data-align="right"></canvas>
+<div aria-hidden="true" class="grain"></div>
+<div class="shell grid-page hero__grid">
+<p class="hero__meta" data-enter="" style="--d:0">
+<span class="status">Available for new projects</span>
+<span>Fifthavenue Media</span>
+<span><time data-local-time="">--:--</time> IST</span>
+</p>
+<h1 class="hero__title t-title" data-enter="" style="--d:1">
+          One studio for digital growth. <span class="sheen">We design brands, develop websites and grow audiences through social, performance marketing and analytics.</span>
+</h1>
+<div class="hero__offer">
+<div class="btn-pair" data-enter="" style="--d:2">
+<a class="btn" data-variant="primary" href="#contact">
+<span class="btn__copy"><span class="btn__label">Start a project</span><span class="btn__caption">Free intro call · No obligation</span></span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">Start a project</span><span class="btn__caption">Free intro call · No obligation</span></span></span>
+<span aria-hidden="true" class="btn__arrow"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+<a class="btn" data-variant="secondary" href="#work">
+<span class="btn__copy"><span class="btn__label">See the work</span></span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">See the work</span></span></span>
+<span aria-hidden="true" class="btn__arrow"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+</div>
+</div>
+</div>
+<div class="shell wordmark">
+<hr/>
+<div aria-hidden="true" class="wordmark__inner">
+<div class="wordmark__word" data-turn="out"><span style="--i:0">F</span><span style="--i:1">I</span><span style="--i:2">F</span><span style="--i:3">T</span><span style="--i:4">H</span><span style="--i:5">A</span><span style="--i:6">V</span><span style="--i:7">E</span><span style="--i:8">N</span><span style="--i:9">U</span><span style="--i:10">E</span><span style="--i:11"> </span><span style="--i:12">M</span><span style="--i:13">E</span><span style="--i:14">D</span><span style="--i:15">I</span><span style="--i:16">A</span></div>
+<div class="wordmark__word" data-turn="in"><span style="--i:0">F</span><span style="--i:1">I</span><span style="--i:2">F</span><span style="--i:3">T</span><span style="--i:4">H</span><span style="--i:5">A</span><span style="--i:6">V</span><span style="--i:7">E</span><span style="--i:8">N</span><span style="--i:9">U</span><span style="--i:10">E</span><span style="--i:11"> </span><span style="--i:12">M</span><span style="--i:13">E</span><span style="--i:14">D</span><span style="--i:15">I</span><span style="--i:16">A</span></div>
+</div>
+<hr/>
+</div>
+</section>
+
+<section aria-labelledby="approach-title" class="section" data-seam="" data-surface="void" id="approach">
+<div aria-hidden="true" class="grain"></div>
+<div class="shell">
+<h2 class="sr-only" id="approach-title">Approach</h2>
+<p class="statement" data-sweep="" style="margin-bottom:var(--space-2xl)">A brand should feel familiar wherever people find it. We bring identity, websites and campaigns together. <span class="accent">One team follows the work</span> from the first sketch to the next performance review.</p>
+<div class="bento">
+<article class="card bento__lead" data-reveal="">
+<div aria-label="Fifthavenue Media" class="avatars" role="img">
+<span class="avatar"><img alt="" height="128" loading="lazy" src="assets/img/studies/material.webp" width="128"/></span>
+<span class="avatar avatar--logo"><img alt="" height="128" loading="lazy" src="assets/img/brand/logo-192.webp" width="128"/></span>
+</div>
+<div style="display:grid;gap:var(--space-sm)">
+<h3 class="t-narrative balance">Design.<br/><span class="soft">An identity people recognise.</span></h3>
+<p>From the first sketch to the last screen, we connect what your brand says with how it looks and feels.</p>
+</div>
+<div class="bento__foot">
+<a class="btn btn--compact" data-variant="secondary" href="about.html">
+<span class="btn__copy"><span class="btn__label">About the agency</span></span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">About the agency</span></span></span>
+<span aria-hidden="true" class="btn__arrow"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+</div>
+</article>
+<article class="card" data-reveal="" style="--d:1">
+<span class="card__num">01</span>
+<h3 class="t-heading"><a href="detail-pages/services/web-development.html">Development.</a><br/><span class="soft">Built for real use.</span></h3>
+<p>We turn designs into responsive experiences with content tools your team can use after launch.</p>
+<svg aria-hidden="true" class="card__art" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 48 48"><rect height="10" rx="2" width="12" x="18" y="4"></rect><rect height="10" rx="2" width="12" x="4" y="34"></rect><rect height="10" rx="2" width="12" x="32" y="34"></rect><path d="M24 14v8M10 34v-6h28v6M24 22v6"></path></svg>
+</article>
+<article class="card" data-reveal="" style="--d:2">
+<span class="card__num">02</span>
+<h3 class="t-heading"><a href="detail-pages/services/social-media.html">Social media.</a><br/><span class="soft">A voice worth following.</span></h3>
+<p>We turn your brand direction into a publishing rhythm, with ideas that suit each channel and the people using it.</p>
+<svg aria-hidden="true" class="card__art" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"></path><path d="M17 24l5 5 9-10"></path></svg>
+</article>
+<article class="card" data-reveal="" style="--d:3">
+<span class="card__num">03</span>
+<h3 class="t-heading"><a href="detail-pages/services/performance-marketing.html">Performance marketing.</a><br/><span class="soft">Every campaign has a goal.</span></h3>
+<p>We connect messages, audiences and landing pages, then test how each contributes to the business outcome.</p>
+<svg aria-hidden="true" class="card__art" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 48 48"><rect height="22" rx="3" width="30" x="4" y="8"></rect><rect height="24" rx="3" width="14" x="30" y="18"></rect><path d="M12 38h14M19 30v8"></path></svg>
+</article>
+<article class="card" data-reveal="" style="--d:4">
+<span class="card__num">04</span>
+<h3 class="t-heading"><a href="detail-pages/services/analytics.html">Analytics.</a><br/><span class="soft">Know what changed.</span></h3>
+<p>We connect activity across your site and campaigns so your team can see what people do and decide what to improve.</p>
+<svg aria-hidden="true" class="card__art" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 48 48"><rect height="40" rx="3" width="32" x="8" y="4"></rect><path d="M15 14h18M15 21h18M15 28h10"></path><circle cx="32" cy="35" r="4"></circle></svg>
+</article>
+<article class="card bento__full" data-reveal="">
+<div class="section__head" style="margin:0">
+<h3 class="t-heading">The tools.<br/><span class="soft">From initial concept to measurement.</span></h3>
+</div>
+<div aria-label="Studio tools" class="marquee">
+<ul class="marquee__track">
+<li class="chip">Figma</li><li class="chip">Illustrator</li><li class="chip">Photoshop</li><li class="chip">After Effects</li><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">Shopify</li><li class="chip">WordPress</li><li class="chip">Meta Ads</li><li class="chip">Google Ads</li><li class="chip">GA4</li><li class="chip">Looker Studio</li>
+</ul>
+<ul aria-hidden="true" class="marquee__track">
+<li class="chip">Figma</li><li class="chip">Illustrator</li><li class="chip">Photoshop</li><li class="chip">After Effects</li><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">Shopify</li><li class="chip">WordPress</li><li class="chip">Meta Ads</li><li class="chip">Google Ads</li><li class="chip">GA4</li><li class="chip">Looker Studio</li>
+</ul>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="process-title" class="pdial" data-pdial="" data-surface="void" id="process">
+<span aria-hidden="true" id="services"></span>
+<div class="pdial__stage">
+<div aria-hidden="true" class="grain"></div>
+<div class="shell pdial__top">
+<span class="eyebrow">How it works</span>
+<h2 class="pdial__heading" id="process-title">From first call to launch.</h2>
+<span class="counter pdial__counter"><b data-pdial-index="">01</b> / 05</span>
+</div>
+<div aria-hidden="true" class="pdial__dial">
+<div class="pdial__ring"></div>
+<div class="pdial__wheel">
+<span class="pdial__num is-active" style="--i:0"><span><i></i>01</span></span>
+<span class="pdial__num" style="--i:1"><span><i></i>02</span></span>
+<span class="pdial__num" style="--i:2"><span><i></i>03</span></span>
+<span class="pdial__num" style="--i:3"><span><i></i>04</span></span>
+<span class="pdial__num" style="--i:4"><span><i></i>05</span></span>
+</div>
+</div>
+<canvas aria-hidden="true" class="pdial__particles"></canvas>
+<ol class="pdial__steps">
+<li class="pdial__step" data-icon="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3z">
+<span class="pdial__label">Step 01</span>
+<h3 class="t-display">Discovery</h3>
+<p>We start with your audience, your goals and the work you already have.</p>
+<ul class="pills"><li class="pill">Audience</li><li class="pill">Goals</li><li class="pill">Brief</li></ul>
+</li>
+<li class="pdial__step" data-icon="M5 3.5H19V20.5H5Z M8.5 10l1.4 1.4L13 8.5 M8 15h8 M8 17.5h5">
+<span class="pdial__label">Step 02</span>
+<h3 class="t-display">Scope &amp; direction</h3>
+<p>Together we agree the deliverables, timing and budget, and choose the disciplines the project needs.</p>
+<ul class="pills"><li class="pill">Scope</li><li class="pill">Timing</li><li class="pill">Budget</li></ul>
+</li>
+<li class="pdial__step" data-icon="M3.5 4.5H10.5V11.5H3.5Z M3.5 14H10.5V19.5H3.5Z M13.5 4.5H20.5V19.5H13.5Z">
+<span class="pdial__label">Step 03</span>
+<h3 class="t-display">Design</h3>
+<p>We develop the identity, content and interface concepts with reviews built into the process.</p>
+<ul class="pills"><li class="pill">Identity</li><li class="pill">Content</li><li class="pill">UX/UI</li></ul>
+<a class="link-arrow" href="detail-pages/services/ux-design.html">More on UX design <span aria-hidden="true">→</span></a>
+</li>
+<li class="pdial__step" data-icon="M9 8l-4 4 4 4M15 8l4 4-4 4">
+<span class="pdial__label">Step 04</span>
+<h3 class="t-display">Build &amp; launch</h3>
+<p>We build the experience, prepare the campaign assets and test the tracking before launch.</p>
+<ul class="pills"><li class="pill">Development</li><li class="pill">Campaigns</li><li class="pill">Testing</li></ul>
+<a class="link-arrow" href="detail-pages/services/web-development.html">More on development <span aria-hidden="true">→</span></a>
+</li>
+<li class="pdial__step" data-icon="M12 2.5c3.2 2.6 4.8 6 4.8 10.2l-2.3 3.8h-5l-2.3-3.8C7.2 8.5 8.8 5.1 12 2.5Z M10.5 9.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0 M9.5 16.5L7 20 M14.5 16.5L17 20 M12 18v3.5">
+<span class="pdial__label">Step 05</span>
+<h3 class="t-display">Measure &amp; refine</h3>
+<p>We review audience behaviour and campaign performance, then use the results to plan the next iteration.</p>
+<ul class="pills"><li class="pill">Analytics</li><li class="pill">Learning</li><li class="pill">Growth</li></ul>
+</li>
+</ol>
+</div>
+</section>
+
+<section aria-labelledby="work-title" class="work-orbit" data-orbit="" data-seam="" data-surface="light" id="work">
+<span aria-hidden="true" id="showcase"></span>
+
+<div class="work-orbit__stage" tabindex="-1">
+<div aria-hidden="true" class="grain"></div>
+<div class="shell work-orbit__top">
+<span class="eyebrow">Selected work</span>
+<span class="counter work-orbit__counter"><b data-orbit-index="">01</b> / <span data-orbit-total="">09</span></span>
+</div>
+<h2 class="work-orbit__title t-mega lines" data-reveal="" id="work-title"><span><span>Made with care.</span></span><span><span class="soft"><span class="gradient-text">Built to last.</span></span></span></h2>
+<canvas aria-hidden="true" class="work-orbit__canvas"></canvas>
+<span aria-hidden="true" class="work-orbit__cursor"><span>View</span></span>
+<div class="shell work-orbit__caption">
+<p aria-live="polite" class="work-orbit__now"><span class="work__title" data-orbit-title=""></span><span class="work__tag" data-orbit-tag=""></span></p>
+<div class="work-orbit__nav">
+<button aria-label="Previous project" class="work-orbit__arrow" data-orbit-step="-1" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4"></path></svg></button>
+<button aria-label="Next project" class="work-orbit__arrow" data-orbit-step="1" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+<a class="btn btn--compact" data-orbit-link="" data-variant="primary" href="#contact">
+<span class="btn__copy"><span class="btn__label">View case study</span></span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">View case study</span></span></span>
+<span aria-hidden="true" class="btn__arrow"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+</div>
+</div>
+</div>
+<div class="shell work-orbit__list">
+<p class="section__aside" style="margin-bottom:var(--space-lg)">Client projects and studio studies in identity, digital design and marketing.</p>
+<ul class="work-grid">
+<li data-reveal="">
+<a class="work" href="detail-pages/work/case-study.html?project=identity">
+<span class="work__media">
+<img alt="" data-parallax="" decoding="async" height="1200" loading="lazy" src="assets/img/studies/identity.png" width="1920"/>
+<span aria-hidden="true" class="work__go"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</span>
+<span class="work__meta"><span class="work__title">The studio mark</span><span class="work__tag">Brand identity · Studio study</span></span>
+</a>
+</li>
+<li data-reveal="" style="--d:1">
+<a class="work work--nutan" href="detail-pages/work/case-study.html?project=nutan-refrigeration">
+<span class="work__media">
+<img alt="Desktop and mobile previews of Nutan’s machinery catalogue. Meta Ads ROAS 43.33×, Google Ads ROAS 20.56×, 1.9M monthly views and 50% monthly revenue growth." data-parallax="" decoding="async" height="1000" loading="lazy" src="assets/img/studies/nutan/portfolio-cover.webp" width="1600"/>
+<span aria-hidden="true" class="work__go"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</span>
+<span class="work__meta"><span class="work__title">Nutan Refrigeration</span><span class="work__tag">360° Digital Marketing &amp; Website Development</span></span>
+<span class="work__description">Scaling a machinery manufacturing brand through performance marketing, organic search, AI-powered discovery and digital commerce.</span>
+<span class="work__services"><span>Social Media</span><span>Meta Ads</span><span>Google Ads</span><span>SEO</span><span>GEO</span><span>Web Design</span><span>Web Development</span><span>E-Commerce</span></span>
+</a>
+</li>
+<li data-reveal="" style="--d:1">
+<a class="work" href="detail-pages/work/case-study.html?project=digital">
+<span class="work__media">
+<img alt="" data-parallax="" decoding="async" height="1200" loading="lazy" src="assets/img/studies/digital.webp" width="1920"/>
+<span aria-hidden="true" class="work__go"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</span>
+<span class="work__meta"><span class="work__title">Digital studio</span><span class="work__tag">Digital design · Studio study</span></span>
+</a>
+</li>
+<li data-reveal="">
+<a class="work" href="detail-pages/work/case-study.html?project=social">
+<span class="work__media">
+<img alt="" data-parallax="" decoding="async" height="1200" loading="lazy" src="assets/img/studies/social.webp" width="1920"/>
+<span aria-hidden="true" class="work__go"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</span>
+<span class="work__meta"><span class="work__title">After hours</span><span class="work__tag">Social media · Studio study</span></span>
+</a>
+</li>
+<li data-reveal="" style="--d:1">
+<a class="work" href="detail-pages/work/case-study.html?project=campaign">
+<span class="work__media">
+<img alt="" data-parallax="" decoding="async" height="1200" loading="lazy" src="assets/img/studies/campaign.webp" width="1920"/>
+<span aria-hidden="true" class="work__go"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</span>
+<span class="work__meta"><span class="work__title">A wider audience</span><span class="work__tag">Performance marketing · Studio study</span></span>
+</a>
+</li>
+<li data-reveal="">
+<a class="work" href="detail-pages/work/case-study.html?project=measurement">
+<span class="work__media">
+<img alt="" data-parallax="" decoding="async" height="1200" loading="lazy" src="assets/img/studies/measurement.webp" width="1920"/>
+<span aria-hidden="true" class="work__go"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</span>
+<span class="work__meta"><span class="work__title">Campaign overview</span><span class="work__tag">Analytics · Studio study</span></span>
+</a>
+</li>
+<li data-reveal="" style="--d:1">
+<a class="work" href="detail-pages/work/case-study.html?project=material">
+<span class="work__media">
+<img alt="" data-parallax="" decoding="async" height="1200" loading="lazy" src="assets/img/studies/material.webp" width="1920"/>
+<span aria-hidden="true" class="work__go"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</span>
+<span class="work__meta"><span class="work__title">Material study</span><span class="work__tag">Art direction · Studio study</span></span>
+</a>
+</li>
+<li data-reveal="">
+<a class="work" href="detail-pages/work/case-study.html?project=motion">
+<span class="work__media">
+<img alt="" data-parallax="" decoding="async" height="1200" loading="lazy" src="assets/img/studies/motion.webp" width="1920"/>
+<span aria-hidden="true" class="work__go"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</span>
+<span class="work__meta"><span class="work__title">From a single point</span><span class="work__tag">Motion identity · Studio study</span></span>
+</a>
+</li>
+<li data-reveal="" style="--d:1">
+<a class="work work--slot" href="#contact">
+<span class="work__media">
+<span aria-hidden="true" class="work__plus"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span>
+<span class="t-heading">Your project.<br/><span class="soft">Could be next.</span></span>
+</span>
+<span class="work__meta"><span class="work__title">Start a project</span><span class="work__tag">Free intro call</span></span>
+</a>
+</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="pricing-title" class="section" data-surface="paper" id="pricing">
+<div class="shell">
+<div class="section__head">
+<div class="section__intro">
+<span class="eyebrow">Pricing</span>
+<h2 class="t-display lines" data-reveal="" id="pricing-title"><span><span>Choose.</span></span><span><span class="soft">Your project.</span></span></h2>
+</div>
+<p class="section__aside" data-reveal="">Start with one deliverable, an integrated launch or ongoing growth. We scope the work and quote it with you.</p>
+</div>
+<div class="plans">
+<article class="plan plan--small" data-reveal="">
+<div class="plan__tile">
+<div aria-hidden="true" class="grain"></div>
+<div class="plan__name-row"><h3 class="t-title">Focused project</h3></div>
+<div class="plan__price">
+<span class="plan__from">Scope</span>
+<span class="plan__amount plan__amount--text">One brief</span>
+</div>
+</div>
+<div class="plan__body">
+<p class="plan__desc">A focused engagement for a single brand, website or campaign deliverable.</p>
+<ul class="checklist">
+<li>A discovery conversation</li>
+<li>Agreed scope and milestones</li>
+<li>Design or development</li>
+<li>Review and refinement</li>
+<li>Final files and handover</li>
+</ul>
+<a class="btn btn--block" data-project-size="small" data-variant="grey" href="#contact">
+<span class="btn__copy"><span class="btn__label">Request a quote</span></span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">Request a quote</span></span></span>
+<span aria-hidden="true" class="btn__arrow"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+</div>
+</article>
+<article class="plan plan--large" data-reveal="" style="--d:1">
+<div class="plan__tile">
+<div aria-hidden="true" class="grain"></div>
+<div class="plan__name-row"><h3 class="t-title">Integrated launch</h3><span class="plan__badge">Cross-channel</span></div>
+<div class="plan__price">
+<span class="plan__from">Scope</span>
+<span class="plan__amount plan__amount--text">One launch</span>
+</div>
+</div>
+<div class="plan__body">
+<p class="plan__desc">Bring identity, web and campaign work together in a single launch plan.</p>
+<ul class="checklist">
+<li>Brand and digital direction</li>
+<li>Website design and development</li>
+<li>Campaign and social assets</li>
+<li>Analytics setup</li>
+</ul>
+<a class="btn btn--block" data-project-size="larger" data-variant="primary" href="#contact">
+<span class="btn__copy"><span class="btn__label">Request a quote</span></span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">Request a quote</span></span></span>
+<span aria-hidden="true" class="btn__arrow"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+</div>
+</article>
+<article class="plan plan--custom" data-reveal="" style="--d:2">
+<div class="plan__tile">
+<div aria-hidden="true" class="grain"></div>
+<div class="plan__name-row"><h3 class="t-title">Growth partnership</h3></div>
+<div class="plan__price">
+<span class="plan__from">Scope</span>
+<span class="plan__amount plan__amount--text">Ongoing</span>
+</div>
+</div>
+<div class="plan__body">
+<p class="plan__desc">A recurring programme for content, paid media and optimisation.</p>
+<ul class="checklist">
+<li>Channel planning</li>
+<li>Content and creative testing</li>
+<li>Performance marketing</li>
+<li>Measurement and reporting</li>
+<li>Regular reviews</li>
+</ul>
+<a class="btn btn--block" data-project-size="growth" data-variant="ink" href="#contact">
+<span class="btn__copy"><span class="btn__label">Request a quote</span></span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">Request a quote</span></span></span>
+<span aria-hidden="true" class="btn__arrow"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+</div>
+</article>
+</div>
+<div class="plans__note" data-reveal="">
+<p class="t-heading">Something else in mind?<br/><span class="soft">Let’s work out the scope together.</span></p>
+<a class="btn" data-project-size="unknown" data-variant="secondary" href="#contact">
+<span class="btn__copy"><span class="btn__label">Book a free intro call</span></span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">Book a free intro call</span></span></span>
+<span aria-hidden="true" class="btn__arrow"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+</div>
+</div>
+</section>
+
+
+<section aria-labelledby="faq-title" class="section" data-surface="paper" id="faq" style="padding-top:var(--space-lg)">
+<div class="shell">
+<hr style="margin-bottom:var(--space-2xl)"/>
+<div class="faq">
+<div class="faq__head">
+<span class="eyebrow">FAQ</span>
+<h2 class="t-display lines" data-reveal="" id="faq-title"><span><span>Your questions.</span></span><span><span class="soft">Our answers.</span></span></h2>
+<p class="section__aside">Have a different question? Tell us about it below.</p>
+</div>
+<div class="faq__list">
+<div class="faq__group">
+<h3 class="faq__group-title">How it works</h3>
+<details class="qa" name="faq">
+<summary>How does a project start?<span aria-hidden="true" class="qa__icon"></span></summary>
+<p class="qa__answer">We discuss your goals, audience and timing, then send a proposed scope for review.</p>
+</details>
+<details class="qa" name="faq">
+<summary>Who will I be working with?<span aria-hidden="true" class="qa__icon"></span></summary>
+<p class="qa__answer">You work with the Fifthavenue Media team across the disciplines your project needs.</p>
+</details>
+<details class="qa" name="faq">
+<summary>How much say do I have in the design?<span aria-hidden="true" class="qa__icon"></span></summary>
+<p class="qa__answer">We share directions and prototypes at agreed milestones, so you can give feedback before production.</p>
+</details>
+</div>
+<div class="faq__group">
+<h3 class="faq__group-title">Pricing</h3>
+<details class="qa" name="faq">
+<summary>What does a website cost?<span aria-hidden="true" class="qa__icon"></span></summary>
+<p class="qa__answer">We quote each project based on its scope, integrations and content needs.</p>
+</details>
+<details class="qa" name="faq">
+<summary>Is the price fixed?<span aria-hidden="true" class="qa__icon"></span></summary>
+<p class="qa__answer">We agree the fee, milestones and deliverables with you before starting.</p>
+</details>
+</div>
+<div class="faq__group">
+<h3 class="faq__group-title">Launch &amp; after</h3>
+<details class="qa" name="faq">
+<summary>Can I edit the site myself?<span aria-hidden="true" class="qa__icon"></span></summary>
+<p class="qa__answer">We can set up a content management system and show your team how to publish updates.</p>
+</details>
+<details class="qa" name="faq">
+<summary>What happens after launch?<span aria-hidden="true" class="qa__icon"></span></summary>
+<p class="qa__answer">We can continue with analytics, optimisation, content or campaign management after launch.</p>
+</details>
+<details class="qa" name="faq">
+<summary>Will it work on phones and be secure?<span aria-hidden="true" class="qa__icon"></span></summary>
+<p class="qa__answer">We test responsive layouts, accessibility and the core user journeys during development.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="contact-title" class="section" data-surface="light" id="contact">
+<div class="shell contact">
+<div class="contact__head">
+<span class="eyebrow">Contact</span>
+<h2 class="t-display lines" data-reveal="" id="contact-title"><span><span>Another question?</span></span><span><span class="soft">Let’s talk.</span></span></h2>
+<p class="section__aside">Tell us what you are planning. We’ll help you choose the right mix of creative, development and marketing.</p>
+<div aria-label="Fifthavenue Media" class="avatars" role="img">
+<span class="avatar"><img alt="" height="128" loading="lazy" src="assets/img/studies/material.webp" width="128"/></span>
+</div>
+<ul class="contact__facts">
+<li class="status">Available for new projects</li>
+<li>Digital creative agency</li>
+<li><a href="mailto:hello@fifthavenuemedia.in">hello@fifthavenuemedia.in</a></li>
+</ul>
+</div>
+<div class="contact__form" data-reveal="">
+<form action="mailto:hello@fifthavenuemedia.in" class="cform" id="contact-form" novalidate="">
+<div class="cform__row">
+<div class="cfield">
+<label class="cfield__label" for="cf-first">First name</label>
+<input aria-describedby="cf-first-error" autocomplete="given-name" id="cf-first" name="first_name" placeholder="First name" required="" type="text"/>
+<p class="cfield__error" id="cf-first-error"></p>
+</div>
+<div class="cfield">
+<label class="cfield__label" for="cf-last">Last name</label>
+<input autocomplete="family-name" id="cf-last" name="last_name" placeholder="Last name" type="text"/>
+</div>
+</div>
+<div class="cform__row">
+<div class="cfield">
+<label class="cfield__label" for="cf-email">Work email</label>
+<input aria-describedby="cf-email-error" autocomplete="email" id="cf-email" name="email" placeholder="you@company.com" required="" type="email"/>
+<p class="cfield__error" id="cf-email-error"></p>
+</div>
+<div class="cfield">
+<label class="cfield__label" for="cf-company">Company name</label>
+<input autocomplete="organization" id="cf-company" name="company" placeholder="Company name" type="text"/>
+</div>
+</div>
+<div class="cfield">
+<label class="cfield__label" for="cf-size">Project size</label>
+<span class="cfield__select">
+<select id="cf-size" name="project_size">
+<option selected="" value="">Choose a project scope</option>
+<option value="small">Focused project</option>
+<option value="larger">Integrated launch</option>
+<option value="growth">Growth partnership</option><option value="unknown">Not sure yet</option>
+</select>
+</span>
+</div>
+<div class="cfield">
+<label class="cfield__label" for="cf-message">Message</label>
+<textarea aria-describedby="cf-message-error" id="cf-message" name="message" placeholder="Tell us about your project…" required="" rows="4"></textarea>
+<p class="cfield__error" id="cf-message-error"></p>
+</div>
+<fieldset class="cservice">
+<legend class="cservice__legend">What services do you need? <span class="cservice__hint">(select all that apply)</span></legend>
+<div class="cservice__grid"><label class="cservice__card">
+<input name="service" type="checkbox" value="ux-design"/>
+<span class="cservice__name">Design</span>
+<span class="cservice__desc">Brand identities, visual systems and interfaces.</span>
+</label><label class="cservice__card">
+<input name="service" type="checkbox" value="web-development"/>
+<span class="cservice__name">Development</span>
+<span class="cservice__desc">Websites, digital products and commerce experiences.</span>
+</label><label class="cservice__card">
+<input name="service" type="checkbox" value="social-media"/>
+<span class="cservice__name">Social media</span>
+<span class="cservice__desc">Channel strategy, content and community management.</span>
+</label><label class="cservice__card">
+<input name="service" type="checkbox" value="performance-marketing"/>
+<span class="cservice__name">Performance marketing</span>
+<span class="cservice__desc">Paid search, paid social and conversion optimisation.</span>
+</label><label class="cservice__card">
+<input name="service" type="checkbox" value="analytics"/>
+<span class="cservice__name">Analytics</span>
+<span class="cservice__desc">Tracking, dashboards and reporting for digital teams.</span>
+</label><label class="cservice__card">
+<input name="service" type="checkbox" value="not-sure"/>
+<span class="cservice__name">Not sure yet</span>
+<span class="cservice__desc">Help me shape the brief.</span>
+</label></div>
+</fieldset>
+<div class="cform__foot">
+
+<button class="btn cform__submit" data-variant="primary" type="submit">
+<span class="btn__copy cform__labels">
+<span class="btn__label cform__submit-label">Open email draft</span>
+<span aria-hidden="true" class="btn__label cform__state cform__state--sending">Sending<i>.</i><i>.</i><i>.</i></span>
+<span aria-hidden="true" class="btn__label cform__state cform__state--sent">Draft prepared</span>
+</span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">Open email draft</span></span></span>
+<span aria-hidden="true" class="btn__arrow">
+<svg class="cform__icon cform__icon--arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+<svg class="cform__icon cform__icon--spin" fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-opacity=".2" stroke-width="2.2"></circle><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path></svg>
+<svg class="cform__icon cform__icon--check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 16 16"><path d="M3.5 8.4l2.9 2.9 6.1-6.6"></path></svg>
+</span>
+</button>
+<p aria-live="polite" class="cform__status" role="status">Opens your email app with the project details.</p>
+</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer" data-surface="paper">
+<div class="shell">
+<div class="footer__close">
+<p class="t-display lines" data-reveal=""><span><span>This is where the page ends.</span></span><span><span class="soft">Your project starts here.</span></span></p>
+<div class="btn-pair">
+<a class="btn" data-variant="primary" href="#contact">
+<span class="btn__copy"><span class="btn__label">Start a project</span><span class="btn__caption">Free intro call · No obligation</span></span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">Start a project</span><span class="btn__caption">Free intro call · No obligation</span></span></span>
+<span aria-hidden="true" class="btn__arrow"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+<a class="btn" data-variant="secondary" href="#pricing">
+<span class="btn__copy"><span class="btn__label">See pricing</span></span>
+<span aria-hidden="true" class="btn__reveal"><span class="btn__copy"><span class="btn__label">See pricing</span></span></span>
+<span aria-hidden="true" class="btn__arrow"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+</div>
+</div>
+<div class="footer__grid">
+<div class="footer__brand">
+<a class="brand" href="#top" style="width:fit-content"><img alt="" height="38" loading="lazy" src="assets/img/brand/logo-192.webp" width="38"/><span class="brand__word" style="display:inline">FIFTHAVENUE MEDIA</span></a>
+<p>Design, development and digital growth. One independent agency.</p>
+<span class="status">Available for new projects</span>
+</div>
+<nav aria-label="Explore" class="footer__col">
+<h2 class="footer__heading">Explore</h2>
+<a href="#process"><span class="menu__index">01</span>How it works</a>
+<a href="#work"><span class="menu__index">02</span>Work</a>
+<a href="#pricing"><span class="menu__index">03</span>Pricing</a>
+<a href="#faq"><span class="menu__index">04</span>FAQ</a>
+
+<a href="about.html"><span class="menu__index">05</span>About</a>
+</nav>
+<nav aria-label="Services" class="footer__col">
+<h2 class="footer__heading">Services</h2>
+
+
+
+<a href="detail-pages/services/ux-design.html">Design</a><a href="detail-pages/services/web-development.html">Development</a><a href="detail-pages/services/social-media.html">Social media</a><a href="detail-pages/services/performance-marketing.html">Performance marketing</a><a href="detail-pages/services/analytics.html">Analytics</a><a href="detail-pages/career.html">Careers</a></nav>
+<nav aria-label="Elsewhere" class="footer__col"><h2 class="footer__heading">Contact</h2><a href="mailto:hello@fifthavenuemedia.in">Email the studio</a></nav>
+</div>
+<div class="footer__bottom">
+<span>© <span data-year="">2026</span> Fifthavenue Media — All rights reserved.</span>
+<span><a href="mailto:hello@fifthavenuemedia.in">hello@fifthavenuemedia.in</a></span>
+</div>
+</div>
+<div aria-hidden="true" class="footer__mark"><canvas class="footer__particles" data-src="assets/img/brand/wordmark.png"></canvas></div>
+</footer>
+<script defer="" src="assets/vendor/lenis.min.js"></script>
+<script defer="" src="assets/js/home/glass-reveal.js"></script>
+<script defer="" src="assets/js/site.js"></script>
+<script defer="" src="assets/js/home/process-dial.js"></script>
+<script defer="" src="assets/js/shared/hero-particles.js"></script>
+
+<script defer="" src="assets/js/home/contact-form.js"></script>
+<script type="importmap">{
+  "imports": {
+    "three": "./assets/vendor/three/build/three.module.js"
+  }
+}</script>
+<script src="assets/js/home/work-orbit.js" type="module"></script>
+</body>
+</html>

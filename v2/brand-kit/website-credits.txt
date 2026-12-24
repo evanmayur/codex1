@@ -1,0 +1,7 @@
+﻿The page templates, styles and interactive effects are adapted from MISC Studio (https://miscstudio.nl/) by Mitchell Scholte.
+
+The Fifthavenue Media symbol is derived from the supplied business card. The portfolio entries are in-house concept studies for this adaptation.
+
+Overused Grotesk by Bao Nguyen / RandomMaerks is distributed under the SIL Open Font License. See assets/fonts/OFL.txt.
+Three.js is distributed under the MIT License. See assets/vendor/three/LICENSE.
+The camera and AirPods models retain their creator credits and Creative Commons Attribution links in the About page footer.

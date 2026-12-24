@@ -1,0 +1,20 @@
+{
+  "name": "fifthavenue-media",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "dev": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "mirror": "node scrape.js",
+    "test": "node scripts/verify.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "description": "Fifthavenue Media digital marketing agency, preserving the existing Renaissance design and animations.",
+  "dependencies": {
+    "gsap": "3.15.1",
+    "playwright": "^1.65.1"
+  }
+}

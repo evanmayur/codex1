@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fifthavenue Media | Gradient DL envelope</title>
+  <link rel="stylesheet" href="../brand.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 500 3.2mm/1.1 var(--font);
+      letter-spacing: -.025em;
+      color: #101723;
+      background: #222428;
+    }
+    main {
+      position: relative;
+      width: 250mm;
+      height: 272mm;
+      margin: 0 auto;
+      overflow: hidden;
+      background: white;
+    }
+    /* Panel positions share the origin of the DL cutting guide. Each printed
+       panel reaches 3 mm beyond the cut edge or onto the concealed glue tab. */
+    .panel { position: absolute; left: 12mm; width: 226mm; overflow: hidden; }
+    .flap, .rear { transform: rotate(180deg); }
+    .flap { top: 0; height: 51mm; }
+    .face { top: 51mm; height: 110mm; background: url("business-card-v2/back.jpg") center / 100% 100%; }
+    .rear { top: 161mm; height: 111mm; }
+    /* The same 110 mm reverse face is sampled on the two folding panels,
+       so the sweep of blue runs across the edge of the closed flap. */
+    .reverse-field {
+      position: absolute;
+      left: 0;
+      width: 226mm;
+      height: 110mm;
+      background: url("business-card-v2/front.jpg") center / 100% 100%;
+    }
+    .flap .reverse-field { top: 0; }
+    .rear .reverse-field { bottom: 0; }
+    .rear { background: #0b111d; }
+    img { display: block; }
+    .lockup {
+      position: absolute;
+      top: 9mm;
+      left: 12mm;
+      display: flex;
+      align-items: center;
+      gap: 2.2mm;
+    }
+    .lockup .mark { width: 8mm; }
+    .lockup .name { width: 42mm; }
+    .seal {
+      position: absolute;
+      width: 22mm;
+      left: calc(50% - 11mm);
+      top: 15mm;
+    }
+    footer {
+      position: absolute;
+      bottom: 8mm;
+      left: 12mm;
+      right: 12mm;
+      min-height: 10mm;
+      border-block: .22mm solid currentColor;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4mm;
+    }
+    .rear footer { min-height: 14mm; }
+    .rear .name { width: 74mm; filter: brightness(0); }
+    .descriptor { text-align: right; }
+    @page { size: 250mm 272mm; margin: 0; }
+    @media print {
+      body { background: white; }
+      main { margin: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Flat DL envelope exterior">
+    <section class="panel flap" aria-label="Closing flap">
+      <div class="reverse-field"></div>
+      <img class="seal" src="../logos/logo-mark.png" alt="Fifthavenue Media studio mark">
+    </section>
+    <section class="panel face" aria-label="Address face">
+      <div class="lockup">
+        <img class="mark" src="../logos/logo-mark.png" alt="">
+        <img class="name" src="../logos/wordmark.png" alt="Fifthavenue Media">
+      </div>
+      <footer>
+        <span>www.fifthavenuemedia.in</span>
+        <span>+91 9016943437</span>
+        <span>hello@fifthavenuemedia.in</span>
+      </footer>
+    </section>
+    <section class="panel rear" aria-label="Back panel">
+      <div class="reverse-field"></div>
+      <footer>
+        <img class="name" src="../logos/wordmark.png" alt="Fifthavenue Media">
+        <span class="descriptor">Digital creative<br>agency</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
